@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{RGB}{19,67,103}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+  pdftitle={A tight complex with spherical and toroidal vertex links},
+  pdfauthor={Ali Uyar}]{hyperref}
+\usepackage{bookmark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\lk}{lk}
+\emergencystretch=2em
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{\textbf{A tight complex with spherical and\texorpdfstring{\\}{ }toroidal vertex links}\\[4pt]
+\large A counterexample to Bagchi's Problem 1.13}
+\author{Ali Uyar\\
+\small Independent Researcher, Austria\\
+\small \href{https://orcid.org/0009-0005-7490-8446}{ORCID 0009-0005-7490-8446}
+\quad $\cdot$ \quad \href{https://aliuyar.dev/math/bagchi-tight-complex-mixed-links/}{aliuyar.dev}}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a 13-vertex complex that is tight over every field and has five
+vertex links homeomorphic to the 2-sphere and eight homeomorphic to the torus.
+Four chains of simplex boundaries connect Emch's eight-vertex pseudomanifold
+to the boundary of a 4-simplex. In each vertex link the operation only subdivides
+triangles. This gives a direct proof of tightness by removing unwanted vertices
+from fillings. A Lean 4 proof checks the counterexample from its facets.
+\end{abstract}
+
+\noindent\small\textbf{MSC 2020.} 57Q15, 05E45. \quad
+\textbf{Keywords.} Tightness, homology manifold, vertex link.\par
+\noindent\textbf{Preprint and Lean sources.} \href{https://doi.org/10.5281/zenodo.25418358}{doi:\nolinkurl{10.5281/zenodo.25418358}} \quad $\cdot$ \quad \href{https://github.com/aliuyar1234/bagchi-datta-spreer-mixed-links-lean4}{Lean sources and verification}.\par
+\noindent\textbf{Status.} Lean 4 checks the counterexample over every field using only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Independent human peer review is pending.\par\normalsize
+
+\section{The recognition question}
+
+For a finite abstract simplicial complex $K$, a vertex set $W\subseteq V(K)$
+and a face $s\in K$, write
+\[
+ K[W]=\{t\in K:t\subseteq W\},\qquad
+ \lk_K s=\{t\setminus s:t\in K,\ s\subseteq t\}.
+\]
+For a field $F$, the complex is \emph{$F$-tight} if it is connected and every
+inclusion $K[W]\hookrightarrow K$ induces injections on $H_i(-;F)$ for all
+$i\geq 0$ \cite[Definition~1.1]{bds}. In a pure $r$-dimensional complex the
+$F$-homology sphere condition asks that $\lk_K s$ have the reduced homology of
+$S^{r-|s|}$ over $F$ for every $s$, including $\varnothing$. For a closed
+$F$-homology $r$-manifold one requires this only for nonempty faces
+\cite[\S2]{dm}. Here $S^{-1}=\{\varnothing\}$.
+
+Bagchi \cite[p.~361]{owr} asked the following for $d\geq1$. If $K$ is
+$F$-tight and one vertex link is an $F$-homology $(d-1)$-sphere, must $K$
+triangulate a closed $F$-homology $d$-manifold \cite[Problem~1.13]{bds}?
+
+\begin{theorem}\label{main}
+There is an oriented normal 3-pseudomanifold $X$ with face vector
+$(13,78,146,73)$ that is $F$-tight for every field $F$. Its vertex links are
+eight tori and five stacked 2-spheres. Thus the answer is negative for $d=3$
+over every field.
+\end{theorem}
+
+This is the first possible dimension. Tightness forces a complete graph by
+testing two vertices on $H_0$. Hence for $d=1$ the complex must be the boundary
+of a triangle. For $d=2$ the given link is a cycle on all remaining vertices,
+so \cite[Theorem~3.5]{bds} applies. The characterization in \cite[Theorem~1.2]{char}
+assumes from the outset that the complex triangulates a closed 3-manifold.
+
+\newpage
+\section{A signed construction}
+
+An ordered tuple denotes an oriented simplex, with the usual alternating
+deletion boundary. For single-digit labels we omit commas and brackets. On
+the old vertices $0,\ldots,7$ take the following integral 3-chain $P$:
+\[
+\begin{array}{rrrrrrr}
+-0123 & +0127 & -0136 & -0145 & +0146 & -0157 & +0235 \\
+-0246 & +0247 & +0256 & +0345 & -0347 & +0367 & -0567 \\
+-1234 & -1245 & -1256 & -1267 & +1347 & +1356 & -1357 \\
++1467 & -2346 & +2357 & -2367 & -2457 & +3456 & +4567 .
+\end{array}
+\]
+Its support is Emch's example \cite[Example~6.5]{bds}: sending the labels
+in order to $1,2,3,6,4,7,8,5$ gives $N_1$ of \cite[Example~4]{dn}. All its
+vertices are singular. Here is a short check independent of the identification.
+The permutations $(0\,1\,2\,3\,4\,6\,5\,7)$ and $(1\,2\,6\,3\,5\,7\,4)$ preserve the
+displayed signed chain, taking account of the sign of reordering. They act
+transitively on ordered pairs of distinct vertices. The terms through $01$,
+with $0,1$ removed, give the oriented hexagon $2,7,5,4,6,3,2$. Thus every edge
+link is a hexagon on the other six vertices. Every triple occurs twice with
+opposite boundary signs, so $\partial P=0$. Each vertex link is a connected
+orientable closed surface with face vector $(7,21,14)$, hence a torus.
+
+On the new vertices let $T=(8,9,10,11,12)$. Use four rows of ordered tuples,
+where $\oplus$ is bitwise exclusive-or on two bits and $0\leq i\leq3$:
+\begin{align*}
+O_i&=(i,\ 4+i,\ 4+(i\oplus2),\ i\oplus1),\\
+N_i&=(8+i,\ 8+(i\oplus3),\ 12,\ 8+(i\oplus2),\ 8+(i\oplus1)).
+\end{align*}
+Let $B_{ij}$ be the five consecutive entries starting at position $j$ in the
+concatenation $O_iN_i$, for $1\leq j\leq4$. Thus $B_{02}=(4,6,1,8,11)$.
+Define $X$ by taking the tetrahedra with nonzero coefficients in
+\begin{equation}\label{eq:cycle}
+ Z=P+\partial T+\sum_{i=0}^3\sum_{j=1}^4(-1)^j\partial B_{ij}
+\end{equation}
+and all their subfaces. The 4-simplices are only used to specify this cycle.
+
+\begin{lemma}\label{paths}
+Each old--new pair occurs in a nonempty interval of blocks $B_{ij}$ in just
+one row. The only repeated tetrahedra in \eqref{eq:cycle} are the shared
+tetrahedra of consecutive terms along the four paths
+\[
+ P,\quad \partial B_{i1},\quad \partial B_{i2},\quad \partial B_{i3},\quad
+ \partial B_{i4},\quad \partial T .
+\]
+Each shared tetrahedron cancels, leaving 73 terms of coefficient $\pm1$.
+\end{lemma}
+\begin{proof}
+An old label in position $k$ of $O_i$ meets precisely the first $k$ entries of
+$N_i$. Label $i$ meets $8+i$ in row $i$ and the other four in row $i\oplus1$.
+Label $4+i$ meets $8+i,8+(i\oplus3)$ in row $i$ and the other three in row
+$i\oplus2$. Within a row the old labels leave one by one and the new labels
+enter one by one. This proves the interval assertion.
+
+Different rows cannot share a mixed tetrahedron. Nonconsecutive blocks in a
+row intersect in at most three labels. The four initial tetrahedra $O_i$ are
+distinct, as are the four terminal tetrahedra obtained by dropping the last
+entry of $N_i$. The displayed signs of $P$ give $+O_i$ in its indicated order,
+and each $N_i$ is an odd permutation of $T$. As deleting the first or last
+entry of a five-tuple has positive sign, successive terms cancel on exactly
+their common tetrahedron, including at both ends. This leaves
+$28+5+16\cdot5-2\cdot4\cdot5=73$ terms.
+\end{proof}
+
+\newpage
+\section{What the paths do to links}
+
+Write $L_v=\lk_X\{v\}$ and $G_v$ for its graph. For an old vertex $v$, start
+with its torus link in the support of $P$. The blocks containing $v$ form
+initial segments of paths starting there. For a new vertex $v$, start instead
+with the tetrahedron boundary that is its link in $\partial T$ and read the
+paths backwards. Again the incident blocks form initial segments.
+
+In either direction an incident block contributes a tetrahedron boundary to
+the link, sharing a triangle with the preceding term. Its fourth vertex is
+fresh: it is from the opposite set of labels, enters on that step and cannot
+have appeared on a different path by Lemma~\ref{paths}. At the starting link
+the attaching triangles are distinct. At subsequent steps the attaching
+triangle is one just created, since the outgoing shared tetrahedron contains
+the entering vertex. Cancellation of the shared tetrahedron in $X$ therefore
+replaces the attaching triangle in the link by the three triangles coning
+its sides to the fresh vertex. This is a stellar subdivision. No other
+triangles cancel by Lemma~\ref{paths}.
+
+Every opposite label enters exactly once. Thus the eight old links are tori
+after five subdivisions each, and the five new links are spheres after eight
+subdivisions each. In particular $X$ has complete graph. Each triangle lies
+in two tetrahedra, each edge link is a circle, and the vertex links are
+connected closed surfaces. The tetrahedra through a vertex are connected by
+triangle adjacencies, and these families overlap along every edge. This proves
+normality. The cycle $Z$ orients $X$, and counting triangle incidences gives
+$f_2=4\cdot73/2=146$.
+
+Two further facts follow from the subdivisions:
+\begin{enumerate}
+\item $G_v$ starts as a complete graph. Each added vertex has precisely three
+earlier neighbours and they form a clique. In particular, in reverse order
+each vertex has mutually adjacent remaining neighbours.
+\item Every three-clique in $G_v$ spans a triangle in $X$, even if it does not
+span one in $L_v$. Indeed, a clique of three lies in the starting graph or,
+by considering its last vertex, on the labels of a single block. Every triple
+of old labels, of new labels, or of one block survives as a face of $X$:
+in the link of one of its labels the other two form an edge, and triangle
+subdivision preserves every edge of the attaching and added boundaries.
+\end{enumerate}
+
+\section{Restricting fillings}
+
+Fix any field $F$ and any $W\subseteq V(X)$. The map on $H_0$ is injective
+because every nonempty induced subcomplex is connected. In degrees at least
+three there are no incoming boundaries. In degree $i=1$ or $2$ let a cycle
+on $X[W]$ have a filling $b$ in $X$. Suppose $b$ lies in $X[U]$ with
+$U\supseteq W$, and choose $v\in U\setminus W$. Write $D=U\setminus\{v\}$ and
+put $v$ first in each oriented simplex containing it. Then
+\[
+ b=b_0+v*y,\qquad \partial b=\partial b_0+y-v*\partial y,
+ \qquad b_0\in C_{i+1}(X[D];F),\quad y\in C_i(L_v[D];F).
+\]
+Here $v*$ denotes coning. Since $\partial b$ avoids $v$, $\partial y=0$.
+
+For $i=1$, restrict the reverse order above to $D$, ordering the starting
+clique arbitrarily at the end. At the first vertex still incident to a
+nonzero edge of $y$, there must be a second such edge by the cycle equation.
+Their other endpoints are adjacent. Subtract a multiple of the boundary of
+the resulting triangle to clear the first edge. This adds no edge at an
+earlier vertex and reduces the number of nonzero edges at the current vertex.
+All three edges lie in the link, while the triangle itself lies in $X[D]$ by
+the second fact above. Repeating yields $y=\partial c$ in $X[D]$, so $b_0+c$
+fills the original cycle without $v$.
+
+For $i=2$, decompose $Z=Z_0+v*z_v$ in the same way, now over $F$. The
+2-cycle $z_v$ has nonzero coefficient on every triangle of $L_v$. Every
+2-cycle there is a multiple of $z_v$: its coefficient on one triangle
+determines the next across every edge, and the dual graph of a connected
+closed surface is connected. Extend $y$ by zero to this link. If $y=0$, use
+$b_0$. Otherwise $y=\lambda z_v$ uses every vertex of the link, hence every
+vertex other than $v$. Thus $U=V(X)$ and $b-\lambda Z$ is a filling on $X[D]$.
+
+Deleting one vertex at a time proves injectivity. Now $L_{12}$ is a 2-sphere,
+but excision gives
+\[
+ H_2(|X|,|X|\setminus\{0\};F)\cong\widetilde H_1(L_0;F)\cong F^2.
+\]
+Thus even $|X|$ fails the local homology test in dimension three. This proves Theorem~\ref{main}.
+
+\section{Verification from the facet list}
+
+The Lean 4.37.0 proof uses the 73 signed facets, alternating simplicial
+chains, homology quotients and inclusion maps. For every field $F$,
+\texttt{Bagchi.counterexample} proves purity in dimension three, the vertex
+set, $F$-tightness, the $F$-homology 2-sphere condition at $12$ and nonzero
+first link homology at $0$. This gives \texttt{Bagchi.problem\_1\_13}, using
+only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+Lean checks elimination orders at each vertex and reduced homology for the
+links of all 63 faces of $L_{12}$, including $\varnothing$. On increasing
+edges of $L_0$ it uses the functional with values
+\[
+  -1\text{ on }(1,2),(3,4),(3,5),\quad +1\text{ on }(2,7),(4,7),(2,3),\quad 0\text{ elsewhere}.
+\]
+It annihilates every triangle boundary in $L_0$ and evaluates to $-1$ on
+$\partial(1,2,4)$. Independently, \texttt{verify.py} reconstructs \eqref{eq:cycle},
+compares it with the Lean input and checks all $2^{13}$ inclusions over $\mathbb F_2$.
+
+\paragraph{Provenance.}
+An AI coding agent operated by Ali Uyar assisted with the construction,
+formalization, computation, testing and exposition. The classification of all
+thirteen links is a paper proof. Independent human review is pending.
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{owr} B. Bagchi, \emph{Tight simplicial complexes}, in A. Padrol (ed.),
+Open Problems, Geometric and Algebraic Combinatorics, Oberwolfach Rep.
+\textbf{12} (2015), p.~361, Problem~3. \doi{10.4171/OWR/2015/5}.
+\bibitem{bds} B. Bagchi, B. Datta, and J. Spreer, \emph{Tight triangulations of
+closed 3-manifolds}, European J. Combin. \textbf{54} (2016), 103--120.
+\doi{10.1016/j.ejc.2015.12.006}. \arx{1412.0412v2}.
+\bibitem{char} B. Bagchi, B. Datta, and J. Spreer, \emph{A characterization of
+tightly triangulated 3-manifolds}, European J. Combin. \textbf{61} (2017),
+133--137. \doi{10.1016/j.ejc.2016.10.005}.
+\bibitem{dm} B. Datta and S. Murai, \emph{On stacked triangulated manifolds},
+Electron. J. Combin. \textbf{24} (2017), P4.12. \doi{10.37236/6181}.
+\bibitem{dn} B. Datta and N. Nilakantan, \emph{Three-dimensional pseudomanifolds
+on eight vertices}, Int. J. Math. Math. Sci. \textbf{2008} (2008), Art.~254637.
+\doi{10.1155/2008/254637}. \arx{math/0701038v2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,43 @@
+{
+  "slug": "bagchi-tight-complex-mixed-links",
+  "kind": "original",
+  "scope": "original",
+  "rankTier": "lead",
+  "domain": "Combinatorial Topology",
+  "featured": false,
+  "title": "A tight complex with spherical and toroidal vertex links",
+  "short": "Bagchi–Datta–Spreer · Problem 1.13",
+  "date": "2026-12-19",
+  "orcid": "0009-0005-7490-8446",
+  "metric": "DISPROVED · dimension three over every field",
+  "verificationBadge": "Lean 4.37.0 · kernel-checked counterexample",
+  "verificationScope": "Lean 4.37.0 · end-to-end by the simplicial link criterion",
+  "leanChecked": true,
+  "finding": "A tight complex can have a spherical vertex link without triangulating a closed homology manifold. The same 13-vertex complex works over every field.",
+  "contribution": "An oriented normal 3-pseudomanifold has five stacked 2-sphere links and eight torus links. Lean checks tightness over every field, the homology sphere condition at vertex 12 and nonzero first link homology at vertex 0.",
+  "abstract": "We connect Emch’s eight-vertex pseudomanifold to the boundary of a 4-simplex by four chains of simplex boundaries. The labels ensure that each vertex link changes by triangle subdivisions. Elimination in the link graphs and an integral orientation cycle allow us to remove unwanted vertices from fillings. This proves injectivity on homology for every induced subcomplex over every field.",
+  "whyItMatters": "In dimensions one and two, a single spherical vertex link in a tight complex forces the manifold condition everywhere. The example shows exactly where that implication first fails, even for an oriented normal pseudomanifold.",
+  "setup": "In R2-09A, use the pinned toolchain and manifest. Run lake build and python3 -B verify.py. See verification.md for kernel replay and independent proof checkers.",
+  "methods": [
+    "Simplicial homology",
+    "Stellar subdivision",
+    "Clique elimination",
+    "Oriented chains"
+  ],
+  "leanFiles": 12,
+  "leanLines": 1198,
+  "originalTheorem": "If a finite F-tight simplicial complex has some vertex link that is an F-homology (d−1)-sphere, must it triangulate a closed F-homology d-manifold? Bhaskar Bagchi, Oberwolfach 2015, p. 361, Problem 3; Bagchi, Datta and Spreer, European J. Combin. 54 (2016), Problem 1.13.",
+  "folder": "R2-09A",
+  "pdfUrl": "/papers/math/bagchi-tight-complex-mixed-links.pdf",
+  "codeUrl": "https://github.com/aliuyar1234/bagchi-datta-spreer-mixed-links-lean4",
+  "doi": "10.5281/zenodo.25418358",
+  "tags": [
+    "combinatorial-topology",
+    "tight-triangulations",
+    "homology-manifolds",
+    "pseudomanifolds",
+    "vertex-links"
+  ],
+  "credits": "An AI coding agent operated by Ali Uyar assisted with construction, formalization, computation, testing and exposition. The question is due to Bhaskar Bagchi. The starting complex is Emch’s example, listed as N₁ by Datta and Nilakantan.",
+  "statusNote": "The Lean proof uses only propext, Classical.choice and Quot.sound. The full homeomorphism classification of the links is a paper argument. Independent human review is pending."
+}
